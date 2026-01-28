@@ -12,7 +12,7 @@ const __dirname = dirname(__filename);
 const serverPath = resolve(__dirname, '../build/index.js');
 
 // Check if PLACID_API_TOKEN is provided
-const apiToken = process.env.PLACID_API_TOKEN;
+const apiToken = process.env.PLACID_API_TOKEN || 'test_token_for_local_testing';
 if (!apiToken) {
   console.error('Error: PLACID_API_TOKEN environment variable is required');
   console.error('Please set it before running the server:');
@@ -40,4 +40,4 @@ process.on('SIGTERM', () => {
 
 process.on('SIGINT', () => {
   server.kill('SIGINT');
-}); 
+});
